@@ -1,79 +1,61 @@
 WEBVTT
 
-00:00:00.220 --> 00:00:03.146
-PredVal checks whether the risks a model predicts
+00:00:00.300 --> 00:00:04.929
+PredVal checks whether the risks a model predicts match what actually happens.
 
-00:00:03.146 --> 00:00:06.131
-match what actually happens. Here's how to go from
+00:00:05.389 --> 00:00:08.690
+Here's how to go from files to a result you can explain.
 
-00:00:06.131 --> 00:00:08.161
-files to a result you can explain.
+00:00:09.550 --> 00:00:10.883
+Start with three inputs.
 
-00:00:09.220 --> 00:00:12.384
-Start with three inputs. Saved probabilities go in
+00:00:11.343 --> 00:00:14.025
+Saved probabilities go in one Parquet file.
 
-00:00:12.384 --> 00:00:15.357
-one Parquet file. The observed outcomes go in a
+00:00:14.485 --> 00:00:16.955
+The observed outcomes go in a cohort table.
 
-00:00:15.357 --> 00:00:18.711
-cohort table. A YAML file tells PredVal which outcome
+00:00:17.415 --> 00:00:21.063
+A YAML file tells PredVal which outcome and groups to use.
 
-00:00:18.711 --> 00:00:21.937
-and groups to use. No prediction is not the same as
+00:00:21.523 --> 00:00:24.136
+No prediction is not the same as zero risk.
 
-00:00:21.937 --> 00:00:22.570
-zero risk.
+00:00:25.008 --> 00:00:27.421
+Notice what's missing: the model itself.
 
-00:00:23.220 --> 00:00:26.131
-Notice what's missing: the model itself. You don't
+00:00:27.881 --> 00:00:30.127
+You don't need the weights or a live endpoint.
 
-00:00:26.131 --> 00:00:29.041
-need the weights or a live endpoint. PredVal works
+00:00:30.587 --> 00:00:33.781
+PredVal works with the predictions someone already made.
 
-00:00:29.041 --> 00:00:31.486
-with the predictions someone already made.
-
-00:00:33.220 --> 00:00:36.874
+00:00:35.008 --> 00:00:37.975
 To try an example, run the two commands on screen.
 
-00:00:36.874 --> 00:00:40.674
-The example fetches public Gusto data and builds the
+00:00:38.435 --> 00:00:42.207
+The example fetches public Gusto data and builds the inputs.
 
-00:00:40.674 --> 00:00:44.474
-inputs. PredVal's evaluation runs locally and writes
+00:00:42.667 --> 00:00:47.462
+PredVal's evaluation runs locally and writes an HTML report.
 
-00:00:44.474 --> 00:00:45.570
-an HTML report.
-
-00:00:46.220 --> 00:00:49.312
+00:00:48.342 --> 00:00:51.245
 Now look at a frozen report from a different example.
 
-00:00:49.312 --> 00:00:52.345
-This model's calibration slope is above one, and the
+00:00:51.705 --> 00:00:56.115
+This model's calibration slope is above one, and the interval excludes one.
 
-00:00:52.345 --> 00:00:54.853
-interval excludes one. That's evidence of a
+00:00:56.575 --> 00:00:58.972
+That's evidence of a calibration problem.
 
-00:00:54.853 --> 00:00:57.537
-calibration problem. The held-out gain for the
+00:00:59.432 --> 00:01:04.020
+The held-out gain for the correction crosses zero, so its benefit is unproven.
 
-00:00:57.537 --> 00:01:00.570
-correction crosses zero, so its benefit is unproven.
+00:01:04.883 --> 00:01:11.390
+Read the report in this order: who was scored, whether the risks were off, and whether a fix helped on held-out groups.
 
-00:01:01.220 --> 00:01:03.636
-Read the report in this order: who was scored,
+00:01:11.850 --> 00:01:15.188
+Finding a problem and proving a fix are two different things.
 
-00:01:03.636 --> 00:01:06.368
-whether the risks were off, and whether a fix helped
-
-00:01:06.368 --> 00:01:09.047
-on held-out groups. Finding a problem and proving a
-
-00:01:09.047 --> 00:01:10.570
-fix are two different things.
-
-00:01:11.350 --> 00:01:14.707
-Find the code, worked examples, and references in the
-
-00:01:14.707 --> 00:01:16.354
-PredVal GitHub repository.
+00:01:16.050 --> 00:01:21.121
+Find the videos, examples, and references in the Pred Val GitHub repository.

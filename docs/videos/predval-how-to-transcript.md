@@ -12,4 +12,4 @@ Now look at a frozen report from a different example. This model's calibration s
 
 Read the report in this order: who was scored, whether the risks were off, and whether a fix helped on held-out groups. Finding a problem and proving a fix are two different things.
 
-Find the code, worked examples, and references in the PredVal GitHub repository.
+Find the videos, examples, and references in the Pred Val GitHub repository.
