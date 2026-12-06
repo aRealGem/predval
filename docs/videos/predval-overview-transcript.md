@@ -1,8 +1,8 @@
 # Transcript
 
-PredVal, short for Prediction Validator, checks whether the risks a model predicts match what actually happens.
+Pred Val is short for Prediction Validator. It checks a simple thing: when a model says eighty percent, do we actually see the outcome about eighty percent of the time?
 
-Imagine ten cases. The model gives each case an eighty percent chance of the same event. Eight events would be the model's expectation. Six actually happened in this made-up group. That's a twenty-point gap in this sample, not proof from ten cases alone.
+Let’s try it with ten cases. The model gives each one an eighty percent chance of the same outcome. So we’d expect eight. In our made-up example, six happened. That’s a gap worth looking at, but ten cases alone don’t prove the model is off.
 
 PredVal starts with the original predictions, then tries three corrections: a shift, a shift plus a change in spread, and a flexible curve. These are different hypotheses about what's wrong, not grades for how good the model is.
 
@@ -22,4 +22,4 @@ Many studies leave this question open. In a twenty twenty-five review of fifty-s
 
 The useful conclusion is not just that a correction fits. Pred Val asks whether the original risks are detectably off, whether the simplest repair still helps on held-out groups, and whether a repair makes predictions worse. It reports uncertainty, and can show if a finding depends on one group. That's better evidence about whether to trust a risk number here. It is not proof the model is ready for clinical use.
 
-Find the code, worked examples, and references in the PredVal GitHub repository.
+Find the videos, examples, and references in the Pred Val GitHub repository.

@@ -1,199 +1,133 @@
 WEBVTT
 
-00:00:00.250 --> 00:00:02.837
-PredVal, short for Prediction Validator, checks
+00:00:00.300 --> 00:00:02.925
+Pred Val is short for Prediction Validator.
 
-00:00:02.837 --> 00:00:05.314
-whether the risks a model predicts match what
+00:00:03.385 --> 00:00:10.369
+It checks a simple thing: when a model says eighty percent, do we actually see the outcome about eighty percent of the time?
 
-00:00:05.314 --> 00:00:06.250
-actually happens.
+00:00:11.258 --> 00:00:12.983
+Let’s try it with ten cases.
 
-00:00:06.700 --> 00:00:09.287
-Imagine ten cases. The model gives each case an
+00:00:13.443 --> 00:00:17.403
+The model gives each one an eighty percent chance of the same outcome.
 
-00:00:09.287 --> 00:00:12.203
-eighty percent chance of the same event. Eight events
+00:00:17.863 --> 00:00:19.055
+So we’d expect eight.
 
-00:00:12.203 --> 00:00:14.735
-would be the model's expectation. Six actually
+00:00:19.515 --> 00:00:21.659
+In our made-up example, six happened.
 
-00:00:14.735 --> 00:00:17.651
-happened in this made-up group. That's a twenty-point
+00:00:22.119 --> 00:00:26.533
+That’s a gap worth looking at, but ten cases alone don’t prove the model is off.
 
-00:00:17.651 --> 00:00:20.458
-gap in this sample, not proof from ten cases alone.
+00:00:27.383 --> 00:00:36.308
+PredVal starts with the original predictions, then tries three corrections: a shift, a shift plus a change in spread, and a flexible curve.
 
-00:00:21.283 --> 00:00:24.248
-PredVal starts with the original predictions, then
+00:00:36.768 --> 00:00:41.823
+These are different hypotheses about what's wrong, not grades for how good the model is.
 
-00:00:24.248 --> 00:00:27.094
-tries three corrections: a shift, a shift plus a
+00:00:42.675 --> 00:00:44.335
+Rung zero changes nothing.
 
-00:00:27.094 --> 00:00:29.999
-change in spread, and a flexible curve. These are
+00:00:44.795 --> 00:00:48.166
+We compare original probabilities with observed outcomes.
 
-00:00:29.999 --> 00:00:33.023
-different hypotheses about what's wrong, not grades
+00:00:48.626 --> 00:00:55.295
+If forty percent predictions line up with about forty events per hundred, that's what calibration looks like at that level.
 
-00:00:33.023 --> 00:00:34.565
-for how good the model is.
+00:00:55.755 --> 00:00:58.554
+We still check uncertainty and other risk levels.
 
-00:00:35.367 --> 00:00:37.854
-Rung zero changes nothing. We compare original
+00:00:59.425 --> 00:01:03.414
+Rung one fits one number: an intercept shift on the log-odds scale.
 
-00:00:37.854 --> 00:00:40.340
-probabilities with observed outcomes. If forty
+00:01:03.874 --> 00:01:07.011
+If risks are too high across the board, turn them all down.
 
-00:00:40.340 --> 00:00:43.097
-percent predictions line up with about forty events
+00:01:07.471 --> 00:01:12.128
+The percentage-point changes need not be equal, and the ordering stays the same.
 
-00:00:43.097 --> 00:00:45.800
-per hundred, that's what calibration looks like at
+00:01:13.008 --> 00:01:14.856
+Rung two also fits a slope.
 
-00:00:45.800 --> 00:00:48.666
-that level. We still check uncertainty and other risk
+00:01:15.316 --> 00:01:18.502
+Here the low risks are too low and the high risks too high.
 
-00:00:48.666 --> 00:00:49.044
-levels.
+00:01:18.962 --> 00:01:22.041
+A slope below one pulls both ends toward the middle.
 
-00:00:49.867 --> 00:00:52.877
-Rung one fits one number: an intercept shift on the
+00:01:22.501 --> 00:01:26.983
+A slope above one can do the opposite when predictions aren't spread out enough.
 
-00:00:52.877 --> 00:00:55.710
-log-odds scale. If risks are too high across the
+00:01:27.842 --> 00:01:29.599
+Rung three fits a smooth curve.
 
-00:00:55.710 --> 00:00:58.484
-board, turn them all down. The percentage-point
+00:01:30.059 --> 00:01:33.237
+Here the middle is too high but the ends are roughly right.
 
-00:00:58.484 --> 00:01:01.612
-changes need not be equal, and the ordering stays the
+00:01:33.697 --> 00:01:37.903
+The curve can adjust that region without making the same correction everywhere.
 
-00:01:01.612 --> 00:01:01.907
-same.
+00:01:38.363 --> 00:01:42.139
+It's also easier to fit noise, especially when data are sparse.
 
-00:01:02.742 --> 00:01:05.444
-Rung two also fits a slope. Here the low risks are
+00:01:43.008 --> 00:01:45.684
+PredVal fits on some groups and scores on others.
 
-00:01:05.444 --> 00:01:08.146
-too low and the high risks too high. A slope below
+00:01:46.144 --> 00:01:50.429
+It picks the simplest correction with a supported improvement in Brier score.
 
-00:01:08.146 --> 00:01:10.956
-one pulls both ends toward the middle. A slope above
+00:01:50.889 --> 00:01:54.784
+A higher rung means a more flexible correction, not a worse model.
 
-00:01:10.956 --> 00:01:13.495
-one can do the opposite when predictions aren't
+00:01:55.244 --> 00:01:59.149
+And no proven improvement doesn't mean the original was calibrated.
 
-00:01:13.495 --> 00:01:14.468
-spread out enough.
+00:02:00.008 --> 00:02:07.688
+Suppose model A says twenty, fifty, and eighty percent, but observed rates are five, seventeen, and forty-four percent.
 
-00:01:15.283 --> 00:01:17.997
-Rung three fits a smooth curve. Here the middle is
+00:02:08.148 --> 00:02:10.792
+One overall shift can fit that large error.
 
-00:01:17.997 --> 00:01:20.711
-too high but the ends are roughly right. The curve
+00:02:11.252 --> 00:02:15.867
+Model B misses only in the middle: forty-seven percent instead of fifty.
 
-00:01:20.711 --> 00:01:23.208
-can adjust that region without making the same
+00:02:16.327 --> 00:02:18.312
+A curve could fit that much smaller error.
 
-00:01:23.208 --> 00:01:26.085
-correction everywhere. It's also easier to fit noise,
+00:02:18.772 --> 00:02:24.788
+So yes, if a model independently verifies well without correction, prefer its raw probabilities.
 
-00:01:26.085 --> 00:01:27.822
-especially when data are sparse.
+00:02:25.248 --> 00:02:27.545
+But the rung does not rank model quality.
 
-00:01:28.658 --> 00:01:31.597
-PredVal fits on some groups and scores on others. It
+00:02:28.425 --> 00:02:30.716
+Many studies leave this question open.
 
-00:01:31.597 --> 00:01:34.196
-picks the simplest correction with a supported
+00:02:31.176 --> 00:02:41.114
+In a twenty twenty-five review of fifty-six implemented models, only thirty-two percent were assessed for calibration during development and internal validation.
 
-00:01:34.196 --> 00:01:36.966
-improvement in Brier score. A higher rung means a
+00:02:41.574 --> 00:02:44.438
+A U C measures how well the model orders risk.
 
-00:01:36.966 --> 00:01:39.848
-more flexible correction, not a worse model. And no
+00:02:44.898 --> 00:02:49.389
+Even a model that ranks beautifully can give a misleading thirty percent risk.
 
-00:01:39.848 --> 00:01:42.560
-proven improvement doesn't mean the original was
+00:02:50.258 --> 00:02:53.598
+The useful conclusion is not just that a correction fits.
 
-00:01:42.560 --> 00:01:43.182
-calibrated.
+00:02:54.058 --> 00:03:03.999
+Pred Val asks whether the original risks are detectably off, whether the simplest repair still helps on held-out groups, and whether a repair makes predictions worse.
 
-00:01:43.992 --> 00:01:46.724
-Suppose model A says twenty, fifty, and eighty
+00:03:04.459 --> 00:03:08.633
+It reports uncertainty, and can show if a finding depends on one group.
 
-00:01:46.724 --> 00:01:49.811
-percent, but observed rates are five, seventeen, and
+00:03:09.093 --> 00:03:12.518
+That's better evidence about whether to trust a risk number here.
 
-00:01:49.811 --> 00:01:52.780
-forty-four percent. One overall shift can fit that
-
-00:01:52.780 --> 00:01:55.571
-large error. Model B misses only in the middle:
-
-00:01:55.571 --> 00:01:58.600
-forty-seven percent instead of fifty. A curve could
-
-00:01:58.600 --> 00:02:01.390
-fit that much smaller error. So yes, if a model
-
-00:02:01.390 --> 00:02:04.181
-independently verifies well without correction,
-
-00:02:04.181 --> 00:02:07.210
-prefer its raw probabilities. But the rung does not
-
-00:02:07.210 --> 00:02:08.338
-rank model quality.
-
-00:02:09.200 --> 00:02:11.927
-Many studies leave this question open. In a twenty
-
-00:02:11.927 --> 00:02:14.708
-twenty-five review of fifty-six implemented models,
-
-00:02:14.708 --> 00:02:17.598
-only thirty-two percent were assessed for calibration
-
-00:02:17.598 --> 00:02:20.270
-during development and internal validation. A U C
-
-00:02:20.270 --> 00:02:23.160
-measures how well the model orders risk. Even a model
-
-00:02:23.160 --> 00:02:25.941
-that ranks beautifully can give a misleading thirty
-
-00:02:25.941 --> 00:02:26.650
-percent risk.
-
-00:02:27.492 --> 00:02:30.352
-The useful conclusion is not just that a correction
-
-00:02:30.352 --> 00:02:33.157
-fits. Pred Val asks whether the original risks are
-
-00:02:33.157 --> 00:02:35.905
-detectably off, whether the simplest repair still
-
-00:02:35.905 --> 00:02:38.821
-helps on held-out groups, and whether a repair makes
-
-00:02:38.821 --> 00:02:41.626
-predictions worse. It reports uncertainty, and can
-
-00:02:41.626 --> 00:02:44.598
-show if a finding depends on one group. That's better
-
-00:02:44.598 --> 00:02:47.459
-evidence about whether to trust a risk number here.
-
-00:02:47.459 --> 00:02:50.375
+00:03:12.978 --> 00:03:15.921
 It is not proof the model is ready for clinical use.
 
-00:02:51.350 --> 00:02:54.824
-Find the code, worked examples, and references in the
-
-00:02:54.824 --> 00:02:56.528
-PredVal GitHub repository.
+00:03:16.800 --> 00:03:21.871
+Find the videos, examples, and references in the Pred Val GitHub repository.

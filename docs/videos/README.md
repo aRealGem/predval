@@ -1,6 +1,6 @@
 # PredVal video guides
 
-December 2026 · Synthetic U.S. English narration using [Piper's LJ Speech voice](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md).
+December 2026 · Synthetic U.S. English narration using [Kokoro Heart](https://huggingface.co/hexgrad/Kokoro-82M).
 
 ## Overview
 
