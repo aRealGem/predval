@@ -13,6 +13,11 @@ prespecified subgroup behaviour, and a recalibration ladder that reports how muc
 miscalibration is repairable without touching the model, and discloses the ladder's own
 optimism rather than reporting only its best face.
 
+## Start here
+
+- [Watch the overview and read the transcript](docs/videos/README.md#overview): what calibration tests and what each rung means.
+- [Watch the how-to and see the example files](docs/videos/README.md#from-files-to-findings): bring saved predictions, run an example, then read the report.
+
 ## The pitch, narrowed
 
 Most tools in this space either train something (a new calibration layer, a monitoring model)
